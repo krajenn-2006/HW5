@@ -1,0 +1,42 @@
+---
+title: "Kramer-HW5R"
+output: html_document
+date: "2026-03-11"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+library(ggplot2)
+library(maps)
+library(mapdata)
+library(dplyr)
+library(stringr)
+```
+
+```{r}
+states = map_data("state")
+california = filter(states, region == "california")
+california
+```
+
+```{r}
+load("C:/Users/jenna/Downloads/DATA-20260126T195912Z-3-001/DATA/wind_turbines.rda")
+
+wind_ca = filter(wind_turbines, t_state == "CA")
+wind_ca
+```
+
+```{r}
+ggplot(california, aes(long, lat)) +
+  geom_polygon(aes(group = group)) +
+  coord_map("albers", lat0 = 45.5, lat1 = 29.5)
+```
+
+```{r}
+ggplot(california, aes(long, lat)) +
+  geom_polygon(aes(group = group), fill = "pink") +
+  coord_map("albers", lat0 = 45.5, lat1 = 29.5) + 
+  geom_point(data = wind_ca, aes(xlong, ylat))
+```
+
